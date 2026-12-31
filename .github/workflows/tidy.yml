@@ -1,0 +1,23 @@
+name: Put files in folders
+on:
+  push:
+    paths: [.github/workflows/tidy.yml]
+permissions:
+  contents: write
+jobs:
+  tidy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p content src static/admin static/media
+          git mv contact.json credits.json headshots.json pages.json performances.json production.json profile.json resume.json training.json videos.json content/
+          git mv template.html icons.json src/
+          git mv index.html config.yml static/admin/
+          git mv favicon.svg robots.txt static/
+          git mv *.jpg static/media/
+          git rm -q ammon-palmer-website.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Put files in folders"
+          git push
