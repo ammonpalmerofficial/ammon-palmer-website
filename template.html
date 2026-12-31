@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{pageTitle}}</title>
+<meta name="description" content="{{pageDescription}}">
+<meta property="og:title" content="{{pageTitle}}"><meta property="og:description" content="{{pageDescription}}"><meta property="og:type" content="website">{{ogImage}}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Mulish:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+:root{color-scheme:light;--curve:clamp(28px,4.5vw,64px);--round:clamp(16px,1.8vw,26px);--mocha:#3d2c2e;--charcoal:#424c55;--taupe:#886f68;--lavender:#d1ccdc;--blush:#f5edf0;--serif:Gloock,"Playfair Display",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{margin:0;background:var(--mocha);color:var(--mocha);font:17px/1.65 Mulish,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(36px,5.4vw,64px)}
+p{margin:0}img,video{display:block;max-width:100%}[hidden]{display:none!important}
+.band{padding:clamp(56px,8vw,112px) max(5vw,20px)}.in{max-width:1180px;margin:auto}
+.band.light{border-radius:var(--curve)}
+.band.light:not([hidden])+.band.light{margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 24px;border:1.5px solid currentColor;border-radius:999px;background:none;color:inherit;font:700 16px/1.2 Mulish,sans-serif;text-decoration:none;cursor:pointer}
+.dark .btn.main{background:var(--blush);border-color:var(--blush);color:var(--mocha)}
+.light .btn.main{background:var(--charcoal);border-color:var(--charcoal);color:var(--blush)}
+.btn:hover{text-decoration:underline;text-underline-offset:4px}
+.dark{color:var(--blush)}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.view{display:none}.view.on{display:block}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-view="home">
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--mocha);display:flex;justify-content:space-between;align-items:center;gap:0 20px;padding:0 max(5vw,20px);height:56px}
+.top b{font:400 20px/44px var(--serif)}
+.top a{color:inherit;text-decoration:none}
+.top nav{position:fixed;inset:0 0 0 36%;--edge:linear-gradient(90deg,transparent,rgba(0,0,0,.18) 10%,rgba(0,0,0,.55) 22%,rgba(0,0,0,.88) 33%,#000 42%);-webkit-mask:var(--edge);mask:var(--edge);z-index:-1;display:flex;flex-direction:column;align-items:flex-end;text-align:right;justify-content:flex-start;overflow:hidden auto;animation:menuIn .6s cubic-bezier(.22,1,.36,1) backwards;padding:58px max(5vw,20px) 24px;background:rgba(136,111,104,.35);color:var(--blush);-webkit-backdrop-filter:blur(3px) brightness(.5);backdrop-filter:blur(3px) brightness(.5)}
+.menu-open{overflow:hidden}
+/* While the menu is open, the bar's bottom edge melts into the page behind the menu */
+.top::after{content:"";position:absolute;z-index:-2;inset:calc(100% - 1px) 0 auto 30%;height:clamp(140px,26svh,260px);background:linear-gradient(var(--mocha),rgba(61,44,46,.86) 22%,rgba(61,44,46,.5) 52%,rgba(61,44,46,.16) 80%,transparent);-webkit-mask:linear-gradient(90deg,transparent,#000 32%);mask:linear-gradient(90deg,transparent,#000 32%);opacity:0;pointer-events:none;transition:opacity .6s}
+.menu-open .top::after{opacity:1}
+.bars{display:grid;align-content:center;justify-items:center;gap:6.5px;width:44px;height:44px;margin:0 -9px 0 auto;padding:0;border:0;background:none;color:var(--blush);cursor:pointer}
+.bars i{width:24px;height:1.5px;border-radius:2px;background:currentColor;transition:transform .25s,opacity .25s}
+.bars:hover{color:var(--blush)}
+.bars[aria-expanded=true] i:first-child{transform:translateY(8px) rotate(45deg)}
+.bars[aria-expanded=true] i:nth-child(2){opacity:0}
+.bars[aria-expanded=true] i:last-child{transform:translateY(-8px) rotate(-45deg)}
+.top nav a{flex:none;font:400 clamp(23px,3.7svh,40px)/1.22 var(--serif)}
+@media(max-width:640px){.top nav a{font-size:clamp(27px,min(5.5svh,10.4vw),45px);line-height:1.24}}
+/* Words that would still sit behind the open menu's options step back until it closes */
+main :is(h1,h2,h3,p,dt,dd,td,th,figcaption){transition:opacity .3s}
+main .behind{opacity:0}
+.top nav a:focus-visible{outline-offset:-4px}
+/* Menu slides in from the right over half the page, which stays in place and shows through as the background */
+@keyframes menuIn{from{transform:translateX(100%)}to{transform:none}}
+@keyframes menuOut{from{transform:none}to{transform:translateX(100%)}}
+@keyframes wordIn{from{opacity:0;transform:translateX(32px)}to{opacity:1;transform:none}}
+.top nav.out{animation:menuOut .6s cubic-bezier(.22,1,.36,1) forwards;pointer-events:none}
+.top nav a{animation:wordIn .45s cubic-bezier(.22,1,.36,1) backwards;animation-delay:calc(.1s + var(--n,0)*.04s)}
+.top nav a:nth-child(2){--n:1}.top nav a:nth-child(3){--n:2}.top nav a:nth-child(4){--n:3}.top nav a:nth-child(5){--n:4}.top nav a:nth-child(6){--n:5}.top nav a:nth-child(7){--n:6}
+.top nav a:hover,.top nav a[aria-current]{text-decoration:underline 2px currentColor;text-underline-offset:6px}
+/* Cover: photo, name and three doors in one screen; photos and contact scroll below */
+.home #homePhotos{padding-bottom:calc(clamp(56px,8vw,112px) + var(--curve))}
+.home #homePhotos:not([hidden])+.contact{position:relative;margin-top:calc(-1*var(--curve))}
+.home .contact{min-height:0}
+/* --under is the height of the button row; the photo runs on behind it */
+.cover{--under:calc(clamp(68px,13svh,116px) + 2*clamp(12px,1.8vw,26px));display:flex;flex-direction:column;min-height:calc(100svh - 56px - 64px)}
+.hero{position:relative;flex:1;display:grid;grid-template-columns:minmax(0,52fr) minmax(0,48fr);min-height:calc(400px + var(--under));margin-bottom:calc(-1*var(--under));overflow:hidden}
+.shot{--sides:linear-gradient(90deg,#000 70%,transparent);--foot:linear-gradient(#000 44%,rgba(0,0,0,.4) 66%,transparent 96%);position:relative;overflow:hidden;-webkit-mask:var(--sides),var(--foot);-webkit-mask-composite:source-in;mask:var(--sides),var(--foot);mask-composite:intersect}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.shot::after{content:"";position:absolute;inset:0;background:var(--mocha);opacity:0;animation:lights 1.6s ease-out}
+@keyframes lights{from{opacity:.85}to{opacity:0}}
+.bill{position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(24px,4vw,56px) max(5vw,20px) calc(var(--under) + clamp(16px,2.4vw,36px)) 0;margin-left:-3.5vw}
+.bill h1{font-size:min(12.4vw,27svh,210px);line-height:.88;letter-spacing:-.02em;margin-left:-.04em}
+.bill p{font-size:clamp(18px,1.9vw,25px);margin-top:clamp(16px,2vw,30px);color:var(--blush)}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.4vw,20px);padding:clamp(12px,1.8vw,26px) clamp(12px,5vw,72px);color:var(--mocha)}
+.doors a{position:relative;display:grid;place-items:center;min-height:clamp(68px,13svh,116px);border-radius:999px;background:var(--lavender);color:inherit;text-decoration:none;font:400 clamp(21px,4.4vw,60px)/1 var(--serif);letter-spacing:.03em;overflow:hidden;isolation:isolate;transition:color .35s}
+.doors a::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--taupe);transform:scaleY(0);transform-origin:bottom;transition:transform .35s ease-out}
+.doors a:hover::before,.doors a:focus-visible::before,.doors a[aria-current]::before{transform:none}
+.doors a:hover,.doors a:focus-visible,.doors a[aria-current]{color:var(--blush)}
+.doors a:active::before{background:var(--charcoal)}
+.cover .doors{position:relative;z-index:1}
+.cover .doors a{background:rgba(61,44,46,.5);color:var(--blush);border:1.5px solid var(--lavender)}
+.cover .doors a::before,.cover .doors a:active::before{background:var(--lavender)}
+.cover .doors a:hover,.cover .doors a:focus-visible{color:var(--mocha)}
+.bill p span{color:var(--lavender)}
+.doors a:focus-visible{outline-offset:-6px}
+@media(max-width:640px){
+body[data-view=home] .top b{display:none}
+.cover{--under:0px}
+.hero{display:flex;flex-direction:column}
+.shot{flex:1;width:100%;min-height:270px;-webkit-mask:linear-gradient(#000 58%,transparent);mask:linear-gradient(#000 58%,transparent)}
+.bill{padding:0 20px 22px;margin:-40px 0 0}
+.bill h1{font-size:min(14vw,84px);white-space:nowrap;margin-left:0}
+.bill p{margin-top:10px}
+}
+</style>
+<header class="top dark">
+  <a href="#home" aria-label="{{name}}, home"><b>{{name}}</b></a>
+  <button class="bars" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+  <nav id="menu" aria-label="Main" hidden>
+    <a href="#home">Home</a><a href="#vocal">Vocal</a><a href="#dance">Dance</a><a href="#acting">Acting</a><a href="#resume" data-resume>Resume</a><a href="#photos">Photos</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+<main>
+<!-- ================= HOME ================= -->
+<div class="view home on" data-view="home">
+  <div class="cover">
+  <section class="hero dark">
+    <div class="shot">
+      <!-- Main headshot -->
+      <img src="{{coverSrc}}" alt="{{coverAlt}}"{{coverPos}}>
+    </div>
+    <div class="bill">
+      <h1 tabindex="-1">{{name}}</h1>
+      <p>{{titles}}</p>
+    </div>
+  </section>
+  <nav class="doors" aria-label="Portfolio"><a href="#vocal">VOCAL</a><a href="#dance">DANCE</a><a href="#acting">ACTING</a></nav>
+  </div>
+  <section class="band about dark"><div class="in">
+    <h2>About {{firstName}}</h2>
+    <div>
+      {{bio}}
+    </div>
+  </div></section>
+{{upcoming}}  <section class="band media light" id="homePhotos" hidden><div class="in"><h2>Photos</h2><div class="grid"></div></div></section>
+  <section class="band contact light"><div class="in">
+    <div><h2>Get in Touch</h2>
+      </div>
+    <div><div class="reach"><a class="btn main" href="mailto:{{email}}">Email {{firstName}}</a>{{socials}}</div>
+      <p class="mail">{{email}}</p>
+      <p>{{status}}</p></div>
+  </div></section>
+</div>
+
+<!-- ================= VOCAL, DANCE, ACTING ================= -->
+<style>
+.soonest{background:var(--mocha);padding-top:0}
+.soonest h2{margin-bottom:clamp(20px,3vw,40px)}
+.gig{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,6fr) auto;gap:8px clamp(18px,4vw,56px);align-items:center;border-top:1px solid var(--taupe);padding:22px 0}
+.gig:last-child{border-bottom:1px solid var(--taupe)}
+.gig time{font-weight:700;color:var(--lavender)}
+.gig h3{font:italic 400 clamp(26px,3vw,38px)/1.1 var(--serif)}
+.gig p{margin-top:4px}
+@media(max-width:640px){.gig{display:block}.gig h3{margin-top:6px}.gig .btn{margin-top:14px}}
+/* Homepage photos: tidy rows for any number of photos (five uses the original layout) */
+#homePhotos .grid:not(.n5) button{grid-column:span 2;transform:none}#homePhotos .grid:not(.n5) button img{aspect-ratio:4/5}
+#homePhotos .grid:not(.n5) button.half{grid-column:span 3}#homePhotos .grid:not(.n5) button.half img{aspect-ratio:1}
+#homePhotos .grid:not(.n5){padding-bottom:0}
+@media(max-width:640px){#homePhotos .grid:not(.n5) button{grid-column:span 3}#homePhotos .grid:not(.n5) button:first-child:nth-last-child(odd){grid-column:1/-1}}
+.play iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+.page{background:var(--mocha)}
+.page .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,96px);align-items:end}
+.page img{border-radius:50% 50% var(--round) var(--round)/38% 38% var(--round) var(--round);width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 0}
+.page h2{font-size:clamp(64px,11vw,150px);line-height:.9;margin-bottom:clamp(28px,5vw,64px)}
+.page h3{font:700 16px/1.4 Mulish,sans-serif;color:var(--lavender)}
+.page dl,.page dd{margin:0}.page dt{font-weight:700;font-size:16px;color:var(--lavender)}
+.page dd{font:400 clamp(24px,2.7vw,36px)/1.2 var(--serif);padding:4px 0 18px;margin-bottom:16px;border-bottom:1px solid var(--taupe)}
+.page dd:last-child{margin-bottom:0}
+.page{padding-block:clamp(32px,6vw,88px)}
+@media(max-width:640px){.page .in{display:block}.page h2{margin-bottom:20px}.page img{aspect-ratio:1;margin-bottom:26px}}
+</style>
+<div class="view" data-view="vocal">
+  <section class="band page dark"><div class="in">
+    {{vocalImg}}
+    <div><h2 tabindex="-1">Vocal</h2>
+      <dl>{{vocalDetails}}</dl></div>
+  </div></section>
+  <section class="band media dark" data-clips="Vocal"><div class="in"><h2>Vocal Videos</h2><div class="clips"><div class="play soon"><p>Video coming soon</p></div></div></div></section>
+</div>
+<div class="view" data-view="dance">
+  <section class="band page dark"><div class="in">
+    {{danceImg}}
+    <div><h2 tabindex="-1">Dance</h2>
+      <dl>{{danceDetails}}</dl></div>
+  </div></section>
+  <section class="band media dark" data-clips="Dance"><div class="in"><h2>Dance Videos</h2><div class="clips"><div class="play soon"><p>Video coming soon</p></div></div></div></section>
+</div>
+<div class="view" data-view="acting">
+  <section class="band page dark"><div class="in">
+    {{actingImg}}
+    <div><h2 tabindex="-1">Acting</h2>
+      <dl>{{actingDetails}}</dl></div>
+  </div></section>
+  <section class="band media dark" data-clips="Acting"><div class="in"><h2>Acting Videos</h2><div class="clips"><div class="play soon"><p>Video coming soon</p></div></div></div></section>
+<style>
+.credits{background:var(--blush)}
+.roles{width:100%;border-collapse:collapse;margin:clamp(24px,3.5vw,48px) 0 32px;text-align:left}
+.roles th{font-weight:700;font-size:15px;color:var(--charcoal);padding:0 16px 12px 0}
+.roles td{border-top:1px solid var(--lavender);padding:14px 16px 14px 0;vertical-align:baseline}
+.roles td:first-child{font:italic 400 clamp(21px,2.5vw,31px)/1.15 var(--serif);width:46%}
+.roles td:nth-child(2){font-weight:700;width:26%;color:var(--charcoal)}
+.roles tr:last-child td{border-bottom:1px solid var(--lavender)}
+@media(max-width:640px){
+.roles thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.roles,.roles tbody{display:block}
+.roles tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;border-top:1px solid var(--lavender);padding:14px 0}
+.roles tr:last-child{border-bottom:1px solid var(--lavender)}
+.roles td,.roles tr:last-child td{display:block;border:0;padding:0;width:auto}
+.roles td:first-child{grid-column:1/-1;font-size:24px;margin-bottom:4px;width:auto}
+.roles td:nth-child(2){width:auto}
+.roles td:last-child{text-align:right;color:var(--charcoal);font-size:16px}
+}
+</style>
+  <section class="band media light" id="stage" hidden><div class="in"><h2>On Stage</h2><div class="grid"></div></div></section>
+</div>
+
+<style>
+.about{background:var(--mocha)}
+/* Heading is kept for screen readers only */
+.about h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.about .in{position:relative}
+.about .in>div{max-width:34em;margin:auto;font-size:clamp(18px,1.6vw,22px)}
+.about p+p{margin-top:1.1em}
+.about p{line-height:1.75;text-align:center;text-wrap:pretty}
+
+</style>
+<div class="view" data-view="about">
+<section class="band about dark"><div class="in">
+  <h2 tabindex="-1">About {{firstName}}</h2>
+  <div>
+    {{bio}}
+  </div>
+</div></section>
+</div>
+
+<style>
+.skills{background:var(--mocha)}h2:focus,h1:focus{outline:0}
+.skills .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,96px)}
+.skills h3{font-size:clamp(23px,2.3vw,30px);margin-bottom:6px}
+.degree{border-radius:var(--round);margin-top:clamp(24px,4vw,52px);background:var(--charcoal);padding:clamp(22px,3vw,38px)}
+.degree h3{font-size:clamp(28px,3.4vw,42px);margin-bottom:12px}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(26px,3.4vw,46px) 28px;align-content:end}
+.skills p{color:var(--blush)}.skills .list h3{color:var(--lavender)}
+@media(max-width:640px){.skills .in{display:block}.list{margin-top:34px}}
+</style>
+<div class="view" data-view="skills">
+<section class="band skills dark"><div class="in">
+  <div><h2 tabindex="-1">Training &amp; Skills</h2>
+    {{degrees}}</div>
+  <div class="list" id="skillList">{{skills}}
+  </div>
+</div></section>
+</div>
+
+<style>
+.media{background:var(--blush)}
+/* Video areas start in the brown of the page above and fade to taupe, which carries on to the end of the page */
+.media[data-clips]{background:linear-gradient(var(--mocha),var(--taupe) clamp(200px,30vw,360px));padding-top:clamp(48px,8vw,104px)}
+.media[data-clips] .play{background:var(--mocha)}
+body:has(.view.on>[data-clips]:not([hidden])){background:var(--taupe)}
+body:has(.view.on>[data-clips]:not([hidden])) #doorsBelow a:not(:active)::before{background:var(--mocha)}
+.media h2{margin-bottom:clamp(24px,3.5vw,44px)}
+.clips{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.clip{margin:0}.clip video{border-radius:var(--round);width:100%;background:var(--mocha);aspect-ratio:16/9}
+.clip figcaption{font:400 24px/1.2 var(--serif);margin-top:12px}
+.play{border-radius:var(--round);position:relative;display:grid;place-items:center;aspect-ratio:16/9;background:var(--charcoal);color:var(--blush);overflow:hidden}
+.play img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.play i{position:relative;width:88px;height:88px;border-radius:50%;background:var(--blush);display:grid;place-items:center}
+.play i::after{content:"";margin-left:8px;border:17px solid transparent;border-left:28px solid var(--charcoal);border-right:0}
+.soon p{font:400 clamp(24px,3.4vw,42px)/1.2 var(--serif);padding:20px;text-align:center}
+.grid{display:grid;gap:clamp(12px,1.8vw,24px);grid-template-columns:repeat(auto-fill,minmax(min(46%,300px),1fr))}
+.grid button{border-radius:var(--round);display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:zoom-in}
+.grid img{border-radius:var(--round);width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 0}
+.seven{grid-template-columns:repeat(12,minmax(0,1fr))}.seven button{grid-column:span 3}.seven button:nth-child(-n+3){grid-column:span 4}
+@media(max-width:640px){.seven button,.seven button:nth-child(-n+3){grid-column:span 6}.seven button:first-child{grid-column:1/-1}}
+#homePhotos .grid{grid-template-columns:repeat(6,minmax(0,1fr))}#homePhotos button{grid-column:span 2}#homePhotos button:nth-child(-n+2){grid-column:span 3}#homePhotos button:nth-child(-n+2) img{aspect-ratio:1}
+@media(max-width:640px){#homePhotos button,#homePhotos button:nth-child(2){grid-column:span 3}#homePhotos button:nth-child(2) img{aspect-ratio:4/5}#homePhotos button:first-child{grid-column:1/-1}}
+@media(min-width:1080px){#homePhotos .grid{padding-bottom:48px}#homePhotos button:nth-child(4){transform:translateY(48px)}}
+.grid span{display:block;padding-top:8px;font-size:15px;line-height:1.35}
+/* Movement: photos rise in as they scroll into view, and lean in on hover */
+.grid button.rise{opacity:0;translate:0 48px}
+.grid button.rise.seen{opacity:1;translate:none;transition:opacity .9s ease-out var(--d,0s),translate .9s cubic-bezier(.22,1,.36,1) var(--d,0s)}
+.grid button:not(:has(span)){overflow:hidden}
+.grid img{transition:transform .7s cubic-bezier(.22,1,.36,1),filter .7s}
+.grid button:not(:has(span)):is(:hover,:focus-visible) img{transform:scale(1.06);filter:brightness(1.05)}
+#photoWall h2{animation:wordIn .8s cubic-bezier(.22,1,.36,1) backwards}
+#photoWall .grid img{aspect-ratio:2/3}
+/* Headshots page runs as one vertical column */
+#photoWall .in{max-width:980px}
+#photoWall .grid,#photoWall .grid.seven{display:block;columns:2;column-gap:clamp(12px,1.8vw,24px)}
+#photoWall .grid button{--d:0s!important;width:100%;margin:0 0 clamp(12px,1.8vw,24px);break-inside:avoid}
+/* Mismatched column: sizes, shapes and sides vary, with some photos tucked up beside the one before */
+#photoWall .grid button:nth-child(7n+2) img{aspect-ratio:4/5}
+#photoWall .grid button:nth-child(7n+3) img{aspect-ratio:1}
+#photoWall .grid button:nth-child(7n+4) img{aspect-ratio:3/4}
+#photoWall .grid button:nth-child(7n+5) img{aspect-ratio:5/4}
+#photoWall .grid button:nth-child(7n) img{aspect-ratio:4/5}
+@media(max-width:480px){#photoWall .grid,#photoWall .grid.seven{columns:1}}
+#stage .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}#stage .grid img{aspect-ratio:3/2}
+</style>
+<div class="view" data-view="photos">
+<section class="band media light" id="photoWall"><div class="in"><h2 tabindex="-1">Headshots</h2><div class="grid"></div></div></section>
+</div>
+
+<style>
+.contact{background:var(--charcoal);color:var(--blush);min-height:calc(100svh - 56px);display:flex;align-items:center}.contact .in{width:100%}
+.contact .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:end}
+.contact h2{font-size:clamp(46px,8vw,104px)}
+.contact .btn.main{background:var(--lavender);border-color:var(--lavender);color:var(--mocha)}
+.reach{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.contact .insta{flex:none;width:48px;height:48px;padding:0;color:var(--lavender)}
+.contact .insta:hover{background:var(--lavender);border-color:var(--lavender);color:var(--mocha)}
+.contact .mail{font-weight:700;margin:16px 0;overflow-wrap:anywhere}
+@media(max-width:640px){.contact .in{display:block}.contact .in>div+div{margin-top:28px}}
+/* Contact page: details on lavender, then a message form */
+[data-view=contact] .contact{background:var(--lavender);color:var(--mocha);align-items:flex-start}
+[data-view=contact] .contact .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
+[data-view=contact] h2{font-size:clamp(46px,6vw,84px);margin-bottom:clamp(32px,5vw,64px)}
+[data-view=contact] h3{font-size:clamp(24px,2.2vw,30px);color:var(--charcoal);margin:0 0 6px}
+[data-view=contact] .mail{font-weight:400;font-size:clamp(18px,1.6vw,21px);margin:0 0 30px}
+[data-view=contact] .mail a{color:inherit;text-decoration:none}[data-view=contact] .mail a:hover{text-decoration:underline;text-underline-offset:4px}
+[data-view=contact] .insta{border:0;width:48px;height:48px;margin:0 0 26px -8px;color:var(--charcoal)}
+[data-view=contact] .reach .btn:not(.insta){margin-bottom:26px}
+[data-view=contact] .insta svg{width:38px;height:38px}
+[data-view=contact] .insta:hover{background:none;color:var(--mocha)}
+#note{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 20px}
+#note label{display:block;font-size:18px}
+#note .wide{grid-column:1/-1}
+#note input,#note textarea{display:block;width:100%;margin-top:6px;padding:14px;border:1.5px solid var(--mocha);border-radius:3px;background:#fff;color:var(--mocha);font:17px/1.5 Mulish,sans-serif}
+#note input{height:58px}#note textarea{min-height:150px;resize:vertical}
+#note input:focus,#note textarea:focus{outline:2px solid var(--charcoal);outline-offset:0;border-color:var(--charcoal)}
+#note .btn{width:100%;min-height:60px;border-radius:3px;background:var(--charcoal);border-color:var(--charcoal);color:var(--blush);font-size:19px;transition:background .25s}
+#note .btn:hover{background:var(--mocha);border-color:var(--mocha);text-decoration:none}
+#note .hint{font-size:15px;margin-top:10px}
+#sent{padding:16px;background:var(--blush);border-radius:3px}
+#sent button{border:0;background:none;padding:10px 0 0;font:700 16px Mulish,sans-serif;color:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px}
+@media(max-width:640px){#note{grid-template-columns:minmax(0,1fr)}[data-view=contact] .contact .in{display:block}[data-view=contact] .contact .in>form{margin-top:36px}}
+</style>
+<div class="view" data-view="contact">
+<section class="band contact light"><div class="in">
+  <div><h2 tabindex="-1">Contact Me</h2>
+    <h3>Email</h3>
+    <p class="mail"><a href="mailto:{{email}}">{{email}}</a></p>
+    {{socialBlock}}
+    <p>{{status}}</p></div>
+  <form id="note" name="contact" method="POST" data-netlify="true" netlify-honeypot="website" novalidate>
+    <input type="hidden" name="form-name" value="contact"><p hidden><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></p>
+    <label for="noteFirst">First Name<input id="noteFirst" name="first-name" autocomplete="given-name"></label>
+    <label for="noteLast">Last Name<input id="noteLast" name="last-name" autocomplete="family-name"></label>
+    <label class="wide" for="noteEmail">Email *<input id="noteEmail" name="email" type="email" autocomplete="email" required></label>
+    <label class="wide" for="noteText">Message *<textarea id="noteText" name="message" required></textarea></label>
+    <div class="wide"><button class="btn" type="submit">Send</button>
+      <p class="hint" id="noteHint" aria-live="polite"></p></div>
+    <div class="wide" id="sent" hidden><p>That didn’t go through. You can copy your message and email it to {{email}}.</p><button type="button" id="noteCopy">Copy message</button></div>
+  </form>
+</div></section>
+</div>
+<nav class="doors" id="doorsBelow" aria-label="Portfolio" hidden><a href="#vocal">VOCAL</a><a href="#dance">DANCE</a><a href="#acting">ACTING</a></nav>
+</main>
+
+<style>
+dialog{border:0;padding:0;color:var(--mocha);background:var(--blush)}
+dialog::backdrop{background:rgba(26,18,19,.88)}
+#cv{width:min(860px,100%);max-width:100%;height:100dvh;max-height:100dvh;margin:auto;overflow-y:auto}
+.bar{position:sticky;top:0;background:var(--blush);display:flex;justify-content:flex-end;padding:10px max(4vw,16px);z-index:1;gap:10px}
+.sheet{padding:0 clamp(20px,6vw,64px) 64px}
+.sheet h2{font-size:clamp(40px,7vw,64px)}.sheet>h3{font-size:28px;margin-top:40px}
+.sheet .roles{margin:16px 0 0}.sheet .roles td{padding-block:9px}.sheet .roles td:first-child{font-size:20px}
+@media(max-width:640px){.sheet .roles tr{padding:10px 0}.sheet .roles td{padding:0}}
+.sheet .list{margin-top:18px;gap:20px 28px}.sheet .list h3{font:700 16px/1.4 Mulish,sans-serif;margin:0}
+#big{width:100%;max-width:100%;height:100dvh;max-height:100dvh;background:var(--mocha);color:var(--blush)}
+#big[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#big .bar{background:none}#big img{width:100%;height:100%;object-fit:contain}
+#big .foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(4vw,16px)}
+#big .foot span{text-align:center}
+</style>
+<dialog id="cv" class="light" aria-labelledby="cvName">
+  <div class="bar">{{resumeDownload}}<button class="btn" id="cvClose">Close</button></div>
+  <div class="sheet">
+    <h2 id="cvName">{{name}}</h2>
+    <p>{{resumeLine}}</p>
+    <p><a href="mailto:{{email}}" style="color:inherit;font-weight:700;overflow-wrap:anywhere">{{email}}</a></p>
+    <h3>Stage credits</h3>
+    <table class="roles" id="roles">
+      <thead><tr><th scope="col">Production</th><th scope="col">Role</th><th scope="col">Company</th></tr></thead>
+      <tbody>{{credits}}</tbody>
+    </table>
+    <h3>Training</h3>{{resumeTraining}}
+    <h3>Skills</h3><div class="list" id="cvSkills"></div>
+  </div>
+</dialog>
+<dialog id="big" aria-label="Photo viewer">
+  <div class="bar"><button class="btn" id="bigClose">Close</button></div>
+  <img id="bigImg" alt="">
+  <div class="foot"><button class="btn" id="prev">Previous</button><span id="bigCap" aria-live="polite"></span><button class="btn" id="next">Next</button></div>
+</dialog>
+
+<script>
+/* Everything below is filled in from the content folder, which the dashboard edits. */
+const SITE = {{siteData}};
+{
+  const $ = s => document.querySelector(s);
+  const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+
+  // Keep the name on one line on phones, whatever its lettering
+  const name = $('.bill h1');
+  const fit = () => { name.style.fontSize = ''; if (innerWidth > 640) return; const room = name.clientWidth; if (name.scrollWidth > room) name.style.fontSize = parseFloat(getComputedStyle(name).fontSize) * room / name.scrollWidth * .99 + 'px'; };
+  fit(); document.fonts.ready.then(fit); addEventListener('resize', fit);
+
+  // Three-bar menu
+  const menu = $('#menu'), menuBtn = $('#menuBtn');
+  const shut = () => { menu.hidden = true; menu.classList.remove('out'); };
+  const clearWords = on => {
+    document.querySelectorAll('main .behind').forEach(e => e.classList.remove('behind'));
+    if (!on) return;
+    const links = [...menu.children], last = links[links.length - 1];
+    const left = menu.offsetLeft + Math.min(...links.map(a => a.offsetLeft)) - 12;
+    const top = menu.offsetTop + links[0].offsetTop, bottom = menu.offsetTop + last.offsetTop + last.offsetHeight;
+    const words = document.createRange();
+    const hits = [...document.querySelectorAll('main .view.on :is(h1,h2,h3,p,dt,dd,td,th,figcaption)')].filter(e => {
+      const r = e.getBoundingClientRect(); words.selectNodeContents(e);
+      return r.top < bottom && r.bottom > top && words.getBoundingClientRect().right > left;
+    });
+    hits.forEach(e => e.classList.add('behind'));
+  };
+  const setMenu = on => {
+    menuBtn.setAttribute('aria-expanded', on);
+    document.documentElement.classList.toggle('menu-open', on);
+    $('main').inert = on;
+    if (on) { menu.classList.remove('out'); menu.hidden = false; }
+    else if (!menu.hidden) { menu.classList.add('out'); if (!menu.getAnimations().length) shut(); }
+    clearWords(on);
+  };
+  menu.addEventListener('animationend', e => { if (e.target === menu && menu.classList.contains('out')) shut(); });
+  menuBtn.onclick = () => setMenu(menu.hidden || menu.classList.contains('out'));
+  menu.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; setMenu(false); if (a.hash === location.hash && !a.hasAttribute('data-resume')) scrollTo({ top: 0 }); });
+  document.addEventListener('click', e => { if (!menu.hidden && !menu.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false); });
+  $('.top').addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); menuBtn.focus(); } });
+  $('.top').addEventListener('focusout', e => { if (e.relatedTarget && !$('.top').contains(e.relatedTarget)) setMenu(false); });
+
+  // Reel and clips
+  {
+    const clip = c => {
+      const yt = c.src.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/), vm = c.src.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/(\w+))?/);
+      const poster = c.poster || (yt ? `https://i.ytimg.com/vi/${yt[1]}/hqdefault.jpg` : '');
+      const frame = yt ? `https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1&rel=0` : vm ? `https://player.vimeo.com/video/${vm[1]}?autoplay=1${vm[2] ? '&h=' + vm[2] : ''}` : '';
+      const screen = el('a', { className: 'play', href: c.src, target: '_blank', rel: 'noopener' }, ...(poster ? [el('img', { src: poster, alt: '' })] : []), el('i'));
+      if (frame) screen.onclick = e => { e.preventDefault(); screen.replaceWith(el('div', { className: 'play' }, el('iframe', { src: frame, title: c.title, allow: 'autoplay; fullscreen; picture-in-picture', allowFullscreen: true }))); };
+      screen.setAttribute('aria-label', 'Play ' + c.title);
+      return el('figure', { className: 'clip' }, screen, el('figcaption', { textContent: c.title }));
+    };
+    document.querySelectorAll('[data-clips]').forEach(s => {
+      const list = SITE.reel.filter(c => (c.group || 'Acting') === s.dataset.clips);
+      const box = s.querySelector('.clips');
+      if (list.length) box.replaceChildren(...list.map(clip));
+      s.hidden = !box.children.length;
+    });
+  }
+
+  // Photo galleries and larger view
+  const big = $('#big'); let set = [], at = 0;
+  const riser = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); riser.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  const label = p => [p.show, p.role].filter(Boolean).join(', ');
+  const show = i => { at = (i + set.length) % set.length; const p = set[at]; $('#bigImg').src = p.src; $('#bigImg').alt = p.alt || label(p) || SITE.name; $('#bigCap').textContent = label(p) || `${at + 1} of ${set.length}`; };
+  const gallery = (id, list) => {
+    if (!list.length) return;
+    $(id).hidden = false;
+    if (list.length === 7) $(id + ' .grid').classList.add('seven');
+    $(id + ' .grid').append(...list.map((p, i) => {
+      const b = el('button', { type: 'button' }, el('img', { src: p.src, alt: p.alt || label(p) || SITE.name, loading: 'lazy' }));
+      if (p.pos) b.firstChild.style.objectPosition = '50% ' + p.pos;
+      if (label(p)) b.append(el('span', { textContent: label(p) }));
+      b.classList.add('rise'); b.style.setProperty('--d', (i % 3) * .1 + 's'); riser.observe(b);
+      b.onclick = () => { set = list; $('#prev').hidden = $('#next').hidden = list.length < 2; show(i); big.showModal(); };
+      return b;
+    }));
+  };
+  gallery('#photoWall', SITE.headshots);
+  const home = SITE.headshots.filter(p => p.home), n = home.length;
+  gallery('#homePhotos', home); gallery('#stage', SITE.production);
+  $('#homePhotos .grid').classList.add('n' + n);
+  $('#homePhotos .grid').querySelectorAll('button').forEach((b, i) => b.classList.toggle('half', i < (n % 3 === 2 ? 2 : n % 3 === 1 ? Math.min(n, 4) : 0)));
+
+  // Upcoming performances: each one disappears the day after it closes
+  const d = new Date(), today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  document.querySelectorAll('.gig').forEach(g => { if (g.dataset.end < today) g.remove(); });
+  const soonest = $('.soonest'); if (soonest && !soonest.querySelector('.gig')) soonest.remove();
+  $('#prev').onclick = () => show(at - 1); $('#next').onclick = () => show(at + 1); $('#bigClose').onclick = () => big.close();
+  big.onkeydown = e => { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); };
+
+  // Résumé
+  const cv = $('#cv');
+  $('#cvSkills').innerHTML = $('#skillList').innerHTML;
+  const open = () => { if (!cv.open) { cv.showModal(); cv.scrollTop = 0; } };
+  document.querySelectorAll('[data-resume]').forEach(a => a.onclick = e => { e.preventDefault(); open(); });
+  $('#cvClose').onclick = () => cv.close();
+  for (const d of [cv, big]) d.onclick = e => { if (e.target === d && d === cv) d.close(); };
+
+  // Contact form: Netlify Forms delivers the message; if that fails, offer the email address instead
+  const val = id => $('#' + id).value.trim();
+  const body = () => `${val('noteText')}\n\n${[val('noteFirst'), val('noteLast')].filter(Boolean).join(' ')}\n${val('noteEmail')}`;
+  $('#note').onsubmit = async e => {
+    e.preventDefault();
+    const form = e.target, button = form.querySelector('[type=submit]'), hint = $('#noteHint');
+    const bad = !val('noteEmail') || !$('#noteEmail').checkValidity() ? ['noteEmail', 'Please enter a valid email so ' + SITE.firstName + ' can reply.'] : !val('noteText') ? ['noteText', 'Please write a message first.'] : null;
+    if (bad) { hint.textContent = bad[1]; $('#' + bad[0]).focus(); return; }
+    button.disabled = true; hint.textContent = 'Sending…'; $('#sent').hidden = true;
+    try {
+      const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() });
+      if (!r.ok) throw 0;
+      form.reset(); hint.textContent = 'Thank you! Your message has been sent.';
+    } catch { hint.textContent = ''; $('#sent').hidden = false; }
+    button.disabled = false;
+  };
+  $('#noteCopy').onclick = async e => {
+    try { await navigator.clipboard.writeText(body()); e.target.textContent = 'Copied'; }
+    catch { e.target.textContent = 'Couldn’t copy. Select the message above instead.'; }
+  };
+
+  // Pages: the word after # picks the page. #credits is the credits table on the Acting page.
+  const views = [...document.querySelectorAll('[data-view].view')];
+  const go = first => {
+    const hash = location.hash.slice(1) === 'credits' ? 'resume' : location.hash.slice(1);
+    if (hash === 'resume') { open(); if (!first) return; }
+    const want = hash === 'credits' ? 'acting' : hash;
+    const on = views.find(v => v.dataset.view === want) || views[0];
+    if (hash !== 'resume') { if (cv.open) cv.close(); if (big.open) big.close(); }
+    views.forEach(v => v.classList.toggle('on', v === on));
+    const id = document.body.dataset.view = on.dataset.view;
+    $('#doorsBelow').hidden = !['vocal', 'dance', 'acting'].includes(id);
+    document.querySelectorAll('.top nav a, .doors a').forEach(a => {
+      const t = a.hash.slice(1);
+      if (t === id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    document.querySelectorAll('.play iframe').forEach(f => { f.src = f.src.replace('autoplay=1', 'autoplay=0'); });
+    if (id === 'home') fit();
+    if (first && !hash) return;
+    scrollTo({ top: 0, behavior: 'instant' });
+    if (!first) on.querySelector('h1,h2').focus({ preventScroll: true });
+  };
+  addEventListener('hashchange', () => go(false));
+  go(true);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+{
+  "education": [
+    {
+      "program": "BFA in Music Dance Theatre",
+      "school": "Brigham Young University"
+    }
+  ],
+  "skills": [
+    {
+      "title": "Voice",
+      "text": "Contemporary and classical training"
+    },
+    {
+      "title": "Dance",
+      "text": "Jazz, contemporary, ballet, tap"
+    },
+    {
+      "title": "Stage combat",
+      "text": "Level 1 certification"
+    },
+    {
+      "title": "Instruments",
+      "text": "Piano, saxophone"
+    },
+    {
+      "title": "Languages",
+      "text": "Fluent Spanish"
+    },
+    {
+      "title": "Special skills",
+      "text": "Animal handling"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "credits": [
+    {
+      "production": "The Music Man",
+      "role": "Harold Hill",
+      "company": "BYU Theatre"
+    },
+    {
+      "production": "The Light in the Piazza",
+      "role": "Fabrizio",
+      "company": "BYU Theatre"
+    },
+    {
+      "production": "Cinderella",
+      "role": "Lord Pinkleton",
+      "company": "The Ruth"
+    },
+    {
+      "production": "Shrek",
+      "role": "Donkey",
+      "company": "Skagit Valley College"
+    },
+    {
+      "production": "Into the Woods",
+      "role": "Rapunzel’s Prince",
+      "company": "Meta Theatre"
+    },
+    {
+      "production": "Les Misérables",
+      "role": "Enjolras",
+      "company": "Burlington-Edison Theatre"
+    },
+    {
+      "production": "In the Heights",
+      "role": "Benny",
+      "company": "Burlington-Edison Theatre"
+    },
+    {
+      "production": "Oklahoma!",
+      "role": "Will Parker",
+      "company": "Burlington-Edison Theatre"
+    }
+  ]
+}

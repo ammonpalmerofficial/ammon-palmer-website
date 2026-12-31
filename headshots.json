@@ -1,0 +1,51 @@
+{
+  "cover": {
+    "image": "/media/headshot-main.jpg",
+    "alt": "Portrait of Ammon Palmer",
+    "crop": 0
+  },
+  "photos": [
+    {
+      "image": "/media/headshot-main.jpg",
+      "alt": "Ammon leaning forward with a slight smile",
+      "home": false,
+      "crop": 0
+    },
+    {
+      "image": "/media/warm-smile.jpg",
+      "alt": "Close headshot of Ammon smiling, head tilted",
+      "home": true,
+      "crop": 0
+    },
+    {
+      "image": "/media/looking-away.jpg",
+      "alt": "Ammon looking off to the side",
+      "home": true,
+      "crop": 30
+    },
+    {
+      "image": "/media/close-up.jpg",
+      "alt": "Close headshot of Ammon facing the camera",
+      "home": true,
+      "crop": 0
+    },
+    {
+      "image": "/media/laughing.jpg",
+      "alt": "Ammon laughing, seated in a black T-shirt",
+      "home": false,
+      "crop": 0
+    },
+    {
+      "image": "/media/seated-close.jpg",
+      "alt": "Ammon seated with one arm over his knee",
+      "home": true,
+      "crop": 0
+    },
+    {
+      "image": "/media/seated-full.jpg",
+      "alt": "Ammon seated on a stool",
+      "home": true,
+      "crop": 24
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+# Dashboard settings. Each block below is one form in the dashboard.
+backend:
+  name: github
+  repo: ammonpalmerofficial/ammon-palmer-website
+  branch: main
+
+app_title: Ammon Palmer website
+logo_url: /favicon.svg
+publish_mode:
+  type: preview
+  change_sets: true
+
+media_folder: static/media
+public_folder: /media
+media_libraries:
+  default:
+    config:
+      slugify_filename: true
+      max_file_size: 20000000
+      transformations:
+        raster_image: { format: webp, quality: 85, width: 2000, height: 2600 }
+
+editor:
+  preview: false
+
+singletons:
+  - name: profile
+    label: Name and bio
+    icon: person
+    file: content/profile.json
+    preview_path: /
+    fields:
+      - { name: name, label: Name, widget: string }
+      - { name: titles, label: Titles on the homepage, widget: list, min: 1, max: 4, hint: "Shown under your name, such as Actor • Singer • Dancer.", field: { name: title, label: Title, widget: string } }
+      - { name: bio, label: Biography, widget: text, hint: "Put *asterisks* around show titles to make them italic. Leave a blank line to start a new paragraph." }
+      - { name: resume_title, label: Title on the resume, widget: string }
+      - { name: status, label: Professional status, widget: string, required: false, hint: "For example: Independent, non-union" }
+
+  - name: headshots
+    label: Headshots
+    icon: photo_library
+    file: content/headshots.json
+    preview_path: /#photos
+    fields:
+      - name: cover
+        label: Main homepage photo
+        widget: object
+        fields:
+          - { name: image, label: Photo, widget: image, choose_url: false, hint: "Vertical, with a little space above your hair." }
+          - { name: alt, label: Description, widget: string, hint: "One short sentence for people who can't see the photo." }
+          - &crop { name: crop, label: Crop position, widget: number, value_type: int, min: 0, max: 100, default: 0, required: false, hint: "0 keeps the top of the photo. Raise it to slide the crop down." }
+      - name: photos
+        label: Headshot gallery
+        label_singular: Headshot
+        widget: list
+        collapsed: true
+        summary: "{{fields.alt}}"
+        thumbnail: image
+        hint: Drag to change the order.
+        fields:
+          - { name: image, label: Photo, widget: image, choose_url: false }
+          - { name: alt, label: Description, widget: string, hint: "One short sentence for people who can't see the photo." }
+          - { name: home, label: Also show on the homepage, widget: boolean, default: false, required: false, hint: "Two, three, five or six photos look best there." }
+          - *crop
+
+  - name: production
+    label: Production photos
+    icon: theater_comedy
+    file: content/production.json
+    preview_path: /#acting
+    fields:
+      - name: photos
+        label: Production photos
+        label_singular: Photo
+        widget: list
+        collapsed: true
+        required: false
+        summary: "{{fields.show}} {{fields.role}}"
+        thumbnail: image
+        hint: "Shown on the Acting page. Horizontal photos work best. Only use photos you have permission to post."
+        fields:
+          - { name: image, label: Photo, widget: image, choose_url: false }
+          - { name: show, label: Show, widget: string }
+          - { name: role, label: Role, widget: string, required: false }
+
+  - name: credits
+    label: Stage credits
+    icon: list_alt
+    file: content/credits.json
+    preview_path: /#resume
+    fields:
+      - name: credits
+        label: Stage credits
+        label_singular: Credit
+        widget: list
+        collapsed: true
+        add_to_top: true
+        summary: "{{fields.production}}: {{fields.role}}"
+        hint: Drag to change the order.
+        fields:
+          - { name: production, label: Production, widget: string }
+          - { name: role, label: Role, widget: string }
+          - { name: company, label: Company, widget: string }
+
+  - name: resume
+    label: Resume PDF
+    icon: description
+    file: content/resume.json
+    preview_path: /#resume
+    fields:
+      - { name: pdf, label: Resume PDF, widget: file, accept: ".pdf", choose_url: false, required: false, hint: "Adds a Download PDF button to the resume page. Remove your home address and phone number first: anyone can open this file." }
+
+  - name: videos
+    label: Reels and videos
+    icon: movie
+    file: content/videos.json
+    preview_path: /#vocal
+    fields:
+      - name: videos
+        label: Videos
+        label_singular: Video
+        widget: list
+        collapsed: true
+        required: false
+        summary: "{{fields.page}}: {{fields.title}}"
+        hint: "Upload the video to YouTube or Vimeo, then paste its link here. Drag to change the order."
+        fields:
+          - { name: page, label: Page, widget: select, options: [Vocal, Dance, Acting], default: Acting }
+          - { name: title, label: Title, widget: string }
+          - { name: link, label: YouTube or Vimeo link, widget: string, pattern: ['^https://.+', 'Paste the full link, starting with https://'] }
+          - { name: thumbnail, label: Cover image, widget: image, choose_url: false, required: false, hint: "YouTube supplies one automatically. Add one for Vimeo." }
+
+  - name: performances
+    label: Upcoming performances
+    icon: event
+    file: content/performances.json
+    preview_path: /
+    fields:
+      - name: performances
+        label: Upcoming performances
+        label_singular: Performance
+        widget: list
+        collapsed: true
+        required: false
+        summary: "{{fields.show}} ({{fields.start}})"
+        hint: "Shown on the homepage in date order. Each one disappears the day after it closes."
+        fields:
+          - { name: show, label: Show, widget: string }
+          - { name: role, label: Role, widget: string, required: false }
+          - { name: venue, label: Theatre and city, widget: string }
+          - { name: start, label: Opening date, widget: datetime, type: date, format: YYYY-MM-DD }
+          - { name: end, label: Closing date, widget: datetime, type: date, format: YYYY-MM-DD, required: false }
+          - { name: tickets, label: Ticket link, widget: string, required: false, pattern: ['^https?://.+', 'Paste the full link, starting with https://'] }
+
+  - name: training
+    label: Training and skills
+    icon: school
+    file: content/training.json
+    preview_path: /#skills
+    fields:
+      - name: education
+        label: Education and training
+        label_singular: Program
+        widget: list
+        summary: "{{fields.program}}"
+        fields:
+          - { name: program, label: Degree or program, widget: string }
+          - { name: school, label: School or teacher, widget: string, required: false }
+      - name: skills
+        label: Skills on the resume
+        label_singular: Skill
+        widget: list
+        collapsed: true
+        summary: "{{fields.title}}: {{fields.text}}"
+        fields:
+          - { name: title, label: Heading, widget: string }
+          - { name: text, label: Details, widget: string }
+
+  - name: pages
+    label: Vocal, Dance and Acting pages
+    icon: web
+    file: content/pages.json
+    preview_path: /#vocal
+    fields:
+      - name: vocal
+        label: Vocal page
+        widget: object
+        fields: &page
+          - { name: image, label: Photo, widget: image, choose_url: false }
+          - { name: alt, label: Photo description, widget: string }
+          - *crop
+          - name: details
+            label: Details
+            label_singular: Detail
+            widget: list
+            summary: "{{fields.label}}: {{fields.text}}"
+            hint: Your education is added here automatically.
+            fields:
+              - { name: label, label: Heading, widget: string }
+              - { name: text, label: Details, widget: string }
+      - { name: dance, label: Dance page, widget: object, fields: *page }
+      - { name: acting, label: Acting page, widget: object, fields: *page }
+
+  - name: contact
+    label: Contact and social media
+    icon: mail
+    file: content/contact.json
+    preview_path: /#contact
+    fields:
+      - { name: email, label: Email address, widget: string, pattern: ['^[^@\s]+@[^@\s]+\.[^@\s]+$', Enter a full email address] }
+      - name: socials
+        label: Social media and profiles
+        label_singular: Link
+        widget: list
+        required: false
+        summary: "{{fields.site}}"
+        fields:
+          - { name: site, label: Site, widget: select, options: [Instagram, YouTube, TikTok, Facebook, Vimeo, X, LinkedIn, Other], default: Instagram }
+          - { name: url, label: Link, widget: string, pattern: ['^https?://.+', 'Paste the full link, starting with https://'] }
+          - { name: label, label: "Button text (only for Other)", widget: string, required: false, hint: "For example: Backstage or IMDb" }

@@ -1,0 +1,43 @@
+{
+  "vocal": {
+    "image": "/media/looking-away.jpg",
+    "alt": "Ammon Palmer looking off to the side",
+    "crop": 30,
+    "details": [
+      {
+        "label": "Voice",
+        "text": "Contemporary and classical training"
+      },
+      {
+        "label": "Instruments",
+        "text": "Piano, saxophone"
+      }
+    ]
+  },
+  "dance": {
+    "image": "/media/seated-full.jpg",
+    "alt": "Ammon Palmer seated on a stool",
+    "crop": 24,
+    "details": [
+      {
+        "label": "Styles",
+        "text": "Jazz, contemporary, ballet, tap"
+      }
+    ]
+  },
+  "acting": {
+    "image": "/media/warm-smile.jpg",
+    "alt": "Ammon Palmer smiling, head tilted",
+    "crop": 0,
+    "details": [
+      {
+        "label": "Stage combat",
+        "text": "Level 1 certification"
+      },
+      {
+        "label": "Languages",
+        "text": "Fluent Spanish"
+      }
+    ]
+  }
+}
